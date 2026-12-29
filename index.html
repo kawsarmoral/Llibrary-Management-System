@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10251f">
+  <title>LibraryOS — Library Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="LibraryOS home">
+        <span class="brand-mark">L<span>·</span></span>
+        <span><b>Library</b><small>MANAGEMENT SYSTEM</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-link active" data-view="dashboard"><span class="nav-icon">▦</span>Overview</button>
+        <button class="nav-link" data-view="books"><span class="nav-icon">▤</span>Book collection</button>
+        <button class="nav-link" data-view="members"><span class="nav-icon">♙</span>Members</button>
+        <button class="nav-link" data-view="circulation"><span class="nav-icon">⇄</span>Issue & return</button>
+        <button class="nav-link" data-view="reports"><span class="nav-icon">▥</span>Reports</button>
+        <button class="nav-link" data-view="reservations"><span class="nav-icon">☆</span>Reservations</button>
+        <button class="nav-link" data-view="fines"><span class="nav-icon">৳</span>Fines & dues</button>
+        <button class="nav-link" data-view="settings"><span class="nav-icon">⚙</span>Settings & backup</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><b>Library made simple.</b><p>Keep your collection organised and your readers happy.</p></div>
+        <div class="profile"><div class="avatar">AD</div><div><b>Admin User</b><small>Administrator</small></div><span class="profile-dots">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><i>/</i><b id="crumb">Overview</b></div>
+        <div class="top-actions"><span class="today" id="today"></span><button class="icon-btn" id="themeToggle" title="Toggle dark mode">☾</button><button class="icon-btn" id="printPage" title="Print current page">⎙</button><button class="icon-btn" id="notificationButton" title="Notifications">♧<em></em></button><div class="top-avatar">AD</div></div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="page-heading">
+          <div><div class="eyebrow">TUESDAY · YOUR LIBRARY AT A GLANCE</div><h1>Good day, Admin <span class="wave">✦</span></h1><p>Here’s what’s happening in your library today.</p></div>
+          <button class="btn btn-primary" data-action="add-book"><span>＋</span> Add new book</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total books</span><span class="stat-icon green">▤</span></div><strong id="statBooks">0</strong><div class="stat-foot"><span class="trend">↗ Collection</span><span>in catalogue</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Active members</span><span class="stat-icon lilac">♙</span></div><strong id="statMembers">0</strong><div class="stat-foot"><span class="trend purple">↗ Readers</span><span>registered</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Books issued</span><span class="stat-icon amber">⇄</span></div><strong id="statIssued">0</strong><div class="stat-foot"><span class="trend orange">Currently</span><span>with members</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Overdue books</span><span class="stat-icon rose">◷</span></div><strong id="statOverdue">0</strong><div class="stat-foot"><span class="trend red">Needs attention</span><span>past due date</span></div></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel activity-panel">
+            <div class="panel-head"><div><h2>Library activity</h2><p>Recent circulation updates</p></div><button class="text-btn" data-view="circulation">View all ↗</button></div>
+            <div class="activity-list" id="recentActivity"></div>
+          </section>
+          <section class="panel category-panel">
+            <div class="panel-head"><div><h2>Collection overview</h2><p>Books by category</p></div><span class="mini-pill">Live data</span></div>
+            <div id="categoryOverview" class="category-overview"></div>
+          </section>
+        </div>
+        <section class="panel table-panel">
+          <div class="panel-head"><div><h2>Popular in your library</h2><p>A quick look at your book collection</p></div><button class="text-btn" data-view="books">All books ↗</button></div>
+          <div class="table-wrap"><table><thead><tr><th>BOOK DETAILS</th><th>AUTHOR</th><th>CATEGORY</th><th>AVAILABILITY</th><th>STATUS</th></tr></thead><tbody id="popularBooks"></tbody></table></div>
+        </section>
+      </section>
+
+      <section class="view" id="view-books">
+        <div class="page-heading"><div><div class="eyebrow">YOUR COLLECTION</div><h1>Book collection</h1><p>Manage, organise and discover every title in your library.</p></div><button class="btn btn-primary" data-action="add-book">＋ Add new book</button></div>
+        <div class="panel toolbar"><div class="searchbox"><span>⌕</span><input id="bookSearch" placeholder="Search title, author or ISBN..." /></div><select id="bookFilter"><option value="all">All categories</option></select><span class="result-count" id="bookCount"></span></div>
+        <section class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>BOOK DETAILS</th><th>AUTHOR</th><th>CATEGORY</th><th>STOCK</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="booksTable"></tbody></table></div></section>
+      </section>
+
+      <section class="view" id="view-members">
+        <div class="page-heading"><div><div class="eyebrow">THE READING COMMUNITY</div><h1>Members</h1><p>Get to know your readers and manage membership records.</p></div><button class="btn btn-primary" data-action="add-member">＋ Add member</button></div>
+        <div class="panel toolbar"><div class="searchbox"><span>⌕</span><input id="memberSearch" placeholder="Search member name or email..." /></div><span class="result-count" id="memberCount"></span></div>
+        <section class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>MEMBER</th><th>EMAIL</th><th>PHONE</th><th>JOINED</th><th>BOOKS ISSUED</th><th>ACTIONS</th></tr></thead><tbody id="membersTable"></tbody></table></div></section>
+      </section>
+
+      <section class="view" id="view-circulation">
+        <div class="page-heading"><div><div class="eyebrow">CHECKOUT DESK</div><h1>Issue & return</h1><p>Track borrowed books and keep every return on schedule.</p></div><button class="btn btn-primary" data-action="issue-book">⇄ Issue a book</button></div>
+        <div class="stats-grid compact-stats"><article class="stat-card"><div class="stat-top"><span>Currently issued</span><span class="stat-icon amber">⇄</span></div><strong id="cirIssued">0</strong></article><article class="stat-card"><div class="stat-top"><span>Returned</span><span class="stat-icon green">✓</span></div><strong id="cirReturned">0</strong></article><article class="stat-card"><div class="stat-top"><span>Overdue</span><span class="stat-icon rose">◷</span></div><strong id="cirOverdue">0</strong></article></div>
+        <section class="panel table-panel"><div class="panel-head"><div><h2>Borrowing records</h2><p>All issue and return transactions</p></div><select id="cirFilter"><option value="all">All records</option><option value="issued">Currently issued</option><option value="returned">Returned</option><option value="overdue">Overdue</option></select></div><div class="table-wrap"><table><thead><tr><th>BOOK</th><th>MEMBER</th><th>ISSUE DATE</th><th>DUE DATE</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="circulationTable"></tbody></table></div></section>
+      </section>
+
+      <section class="view" id="view-reports">
+        <div class="page-heading"><div><div class="eyebrow">INSIGHTS & PERFORMANCE</div><h1>Reports</h1><p>A clear picture of your library’s performance.</p></div><button class="btn btn-secondary" id="exportCsv">↓ Export books CSV</button></div>
+        <div class="stats-grid"><article class="stat-card"><div class="stat-top"><span>Catalogue size</span><span class="stat-icon green">▤</span></div><strong id="reportBooks">0</strong><div class="stat-foot">Total copies</div></article><article class="stat-card"><div class="stat-top"><span>Members</span><span class="stat-icon lilac">♙</span></div><strong id="reportMembers">0</strong><div class="stat-foot">Registered readers</div></article><article class="stat-card"><div class="stat-top"><span>Circulation</span><span class="stat-icon amber">⇄</span></div><strong id="reportCirculation">0</strong><div class="stat-foot">Total transactions</div></article><article class="stat-card"><div class="stat-top"><span>Return rate</span><span class="stat-icon green">↗</span></div><strong id="reportRate">0%</strong><div class="stat-foot">Completed returns</div></article></div>
+        <div class="dashboard-grid"><section class="panel"><div class="panel-head"><div><h2>Category distribution</h2><p>Share of total catalogue</p></div></div><div id="reportCategories" class="report-bars"></div></section><section class="panel"><div class="panel-head"><div><h2>Library snapshot</h2><p>Current operational summary</p></div></div><div id="snapshot" class="snapshot"></div></section></div>
+      </section>
+
+      <section class="view" id="view-reservations">
+        <div class="page-heading"><div><div class="eyebrow">READER REQUESTS</div><h1>Reservations & waitlist</h1><p>Reserve unavailable titles and manage upcoming pickups.</p></div><button class="btn btn-primary" id="newReservation">＋ New reservation</button></div>
+        <div class="stats-grid compact-stats"><article class="stat-card"><div class="stat-top"><span>Active reservations</span><span class="stat-icon lilac">☆</span></div><strong id="reservationTotal">0</strong></article><article class="stat-card"><div class="stat-top"><span>Ready for pickup</span><span class="stat-icon green">✓</span></div><strong id="reservationReady">0</strong></article><article class="stat-card"><div class="stat-top"><span>Waiting list</span><span class="stat-icon amber">◷</span></div><strong id="reservationWaiting">0</strong></article></div>
+        <section class="panel table-panel"><div class="panel-head"><div><h2>Reservation records</h2><p>Manage member requests and pickup status</p></div><select id="reservationFilter"><option value="all">All reservations</option><option value="waiting">Waiting</option><option value="ready">Ready</option><option value="fulfilled">Fulfilled</option><option value="cancelled">Cancelled</option></select></div><div class="table-wrap"><table><thead><tr><th>BOOK</th><th>MEMBER</th><th>REQUESTED</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="reservationsTable"></tbody></table></div></section>
+      </section>
+      <section class="view" id="view-fines">
+        <div class="page-heading"><div><div class="eyebrow">PAYMENTS & OVERDUE TRACKING</div><h1>Fines & dues</h1><p>Review overdue loans and record fine payments.</p></div><button class="btn btn-secondary" id="exportFines">↓ Export fines CSV</button></div>
+        <div class="stats-grid compact-stats"><article class="stat-card"><div class="stat-top"><span>Outstanding fines</span><span class="stat-icon rose">৳</span></div><strong id="fineOutstanding">৳0</strong></article><article class="stat-card"><div class="stat-top"><span>Paid fines</span><span class="stat-icon green">✓</span></div><strong id="finePaid">৳0</strong></article><article class="stat-card"><div class="stat-top"><span>Overdue loans</span><span class="stat-icon amber">◷</span></div><strong id="fineOverdue">0</strong></article></div>
+        <section class="panel table-panel"><div class="panel-head"><div><h2>Fine ledger</h2><p>Calculated using the daily fine rate in Settings</p></div><span class="mini-pill" id="fineRateLabel">৳5 / day</span></div><div class="table-wrap"><table><thead><tr><th>MEMBER</th><th>BOOK</th><th>DAYS LATE</th><th>FINE AMOUNT</th><th>PAYMENT</th><th>ACTION</th></tr></thead><tbody id="finesTable"></tbody></table></div></section>
+      </section>
+      <section class="view" id="view-settings">
+        <div class="page-heading"><div><div class="eyebrow">PREFERENCES & DATA SAFETY</div><h1>Settings & backup</h1><p>Configure library rules and protect your records.</p></div></div>
+        <div class="settings-grid">
+          <section class="panel settings-card"><div class="panel-head"><div><h2>Library preferences</h2><p>Set basic circulation rules</p></div></div><form id="preferencesForm" class="settings-form"><div class="field"><label>LIBRARY NAME</label><input id="libraryName" value="LibraryOS" maxlength="60"></div><div class="field"><label>FINE PER OVERDUE DAY (৳)</label><input id="dailyFine" type="number" min="0" max="10000" value="5"></div><div class="field"><label>DEFAULT LOAN PERIOD (DAYS)</label><input id="loanPeriod" type="number" min="1" max="365" value="14"></div><button class="btn btn-primary" type="submit">Save preferences</button></form></section>
+          <section class="panel settings-card"><div class="panel-head"><div><h2>Backup & restore</h2><p>Keep a portable copy of your library data</p></div></div><p class="settings-copy">Export your books, members, transactions, reservations and preferences as a JSON backup. You can restore it in this browser later.</p><div class="settings-actions"><button class="btn btn-primary" id="backupJson">↓ Download full backup</button><label class="btn btn-secondary file-label">↑ Restore backup<input type="file" id="restoreJson" accept=".json,application/json" hidden></label><button class="btn btn-secondary" id="printReport">⎙ Print summary</button></div><div class="backup-note" id="backupNote">Your data is stored in this browser only.</div></section>
+          <section class="panel settings-card"><div class="panel-head"><div><h2>Recent activity log</h2><p>Latest changes made in this browser</p></div></div><div id="auditLog" class="audit-log"></div></section>
+          <section class="panel settings-card"><div class="panel-head"><div><h2>Data & privacy</h2><p>Understand where your records live</p></div></div><div class="privacy-list"><div><b>Local browser storage</b><span>No external database or account required.</span></div><div><b>Device-specific records</b><span>Other computers and browsers will not automatically see this data.</span></div><div><b>Backup recommended</b><span>Download a JSON backup regularly before clearing browser data.</span></div></div><button class="btn btn-secondary" id="resetDemo">Restore sample data</button></section>
+        </div>
+      </section>
+      <footer class="footer"><span>© 2026 LibraryOS</span><span>Thoughtfully designed for better reading.</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><div class="eyebrow">LIBRARYOS WORKSPACE</div><h2 id="modalTitle">Add new book</h2></div><button class="close-btn" id="closeModal" aria-label="Close">×</button></div><form id="modalForm"><div id="modalFields" class="modal-fields"></div><div class="modal-actions"><button type="button" class="btn btn-secondary" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary" id="saveModal">Save record</button></div></form></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+  <script src="advanced.js"></script>
+</body>
+</html>
