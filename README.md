@@ -1,143 +1,338 @@
-<div align="center">📚 LibraryOS
-Smart Library Management System
-A clean, responsive and easy-to-use library management web application.
+# 📚 LibraryOS — Smart Library Management System
 
+<p align="center">
+  <strong>A Modern, Responsive & Smart Library Management Experience</strong>
+</p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/LocalStorage-Browser_Storage-green?style=for-the-badge" alt="LocalStorage">
+  <img src="https://img.shields.io/badge/Responsive-Design-blueviolet?style=for-the-badge" alt="Responsive">
+</p>
 
+<p align="center">
+  A complete browser-based library management solution designed to make managing books, members, borrowing, returns, reservations and library records easier, faster and smarter.
+</p>
 
-Live Demo: Open LibraryOS
-</div>📖 About The Project
-LibraryOS is a browser-based Library Management System developed to make everyday library operations simpler, faster and more organized. It brings book management, member records, book issuing and returning, reservations, fines and reporting together in one responsive dashboard.
+---
 
-The project is built with HTML5, CSS3 and Vanilla JavaScript. It uses browser LocalStorage to save data, so there is no need to configure PHP, MySQL or a separate backend server.
+## 🌐 Live Preview
 
-LibraryOS can be deployed as a static website using GitHub Pages.
-✨ Key Features
-📊 Dashboard & Notifications
-- Overview of library activity and key records.
-- Quick navigation to the main sections.
-- Notifications for overdue books and books due soon.
-- Alerts for reservations that are ready.
-📚 Book Management
+**GitHub Repository:**  
+https://github.com/kawsarmoral/Llibrary-Management-System
+
+**Live Website:**  
+Not deployed yet.
+
+**Run Locally:** Use Visual Studio Code with the Live Server extension.
+
+---
+
+## 📖 About The Project
+
+**LibraryOS** is a modern and responsive Library Management System developed using HTML5, CSS3 and Vanilla JavaScript.
+
+It provides an organized dashboard where library administrators can manage book collections, member records, borrowing transactions, returns, reservations, fines and reports from one place.
+
+The application features a clean user interface, interactive dashboard, dark mode, notification system, activity history, data export and backup/restore functionality.
+
+Unlike traditional library management applications, LibraryOS runs directly in a web browser without requiring PHP, MySQL, Node.js or a separate backend server.
+
+All application records are stored locally in the browser using LocalStorage.
+
+## ✨ Key Features
+
+### 📊 Dashboard & Overview
+- Modern and interactive dashboard.
+- Total books and registered members overview.
+- Currently issued and overdue book statistics.
+- Recent library activity.
+- Book category overview.
+- Popular books overview.
+
+### 📚 Book Management
 - Add new books to the collection.
-- Edit and delete existing book records.
-- Search the collection.
-- Manage book details and quantities.
-- Track available and issued books.
-👥 Member Management
-- Add, edit and delete member records.
-- Search registered members.
-- View member details for library operations.
-🔄 Issue & Return Management
+- Edit existing book information.
+- Delete book records.
+- Search books by title, author or ISBN.
+- Filter books by category.
+- Manage total and available quantities.
+- Track book availability.
+
+### 👥 Member Management
+- Add new library members.
+- View registered member information.
+- Search members by name, email or phone.
+- Remove member records.
+- Track member borrowing activity.
+
+### 🔄 Issue & Return Management
 - Issue books to registered members.
-- Record returned books.
-- Track active loans and due dates.
+- Record book return transactions.
+- Track active borrowing records.
+- Manage issue dates and due dates.
 - Identify overdue books.
-📝 Reservations & Waitlist
-- Create reservations for books.
-- Manage waiting and ready reservation statuses.
-- Fulfil a reservation by issuing the book.
-- Cancel reservations when necessary.
-💰 Fine & Dues Management
-- Calculate overdue fines using a configurable daily rate.
+- Filter issued, returned and overdue records.
+
+### 📝 Reservations & Waitlist
+- Create book reservations.
+- Manage waiting lists.
+- Track reservation status.
+- Identify books ready for pickup.
+- Complete reservations through book issuing.
+- Cancel active reservations.
+
+### 💰 Fines & Dues Management
+- Automatic overdue fine calculation.
+- Configurable daily fine rate.
+- Track outstanding fines.
 - Track paid and unpaid fines.
+- Mark fines as paid.
 - Export fine records.
-📈 Reports & Export
-- View library statistics and circulation information.
-- Print reports and supported pages.
-- Export supported records as CSV files.
-⚙️ Settings & Customization
-- Customize the library name.
-- Set the daily fine rate.
-- Configure the default loan period.
-- View the activity log.
-- Switch between light and dark mode.
-💾 Backup & Restore
-- Download a JSON backup of application data.
-- Restore data and settings from a JSON backup.
-- Keep a backup before clearing browser data or moving to another device.
-🛠️ Technology Stack
-Category	Technology	Purpose
-Structure	HTML5	Application layout and content
-Styling	CSS3	Responsive interface and themes
-Programming	Vanilla JavaScript	Application logic and interactions
-Browser Storage	LocalStorage	Saving data in the current browser
-Backup	JSON	Data backup and restore
-Export	CSV	Downloading supported records
-Hosting	GitHub Pages	Publishing the static website
-📂 Project Structure
-LibraryOS/
+
+### 📈 Reports & Analytics
+- Library statistics.
+- Book collection reports.
+- Member statistics.
+- Circulation reports.
+- Overdue book information.
+- Print reports.
+- Export supported records as CSV.
+
+### 🔔 Notifications & Activity History
+- Notification panel.
+- Overdue book alerts.
+- Upcoming due-date notifications.
+- Reservation status notifications.
+- Recent activity tracking.
+- Administrative activity log.
+
+### ⚙️ Settings & Customization
+- Customize library name.
+- Configure daily fine rate.
+- Set default borrowing period.
+- View activity history.
+- Light and dark mode.
+- Print supported pages.
+
+### 💾 Backup & Restore
+- Download complete application data as JSON.
+- Restore data from a JSON backup.
+- Preserve library records and preferences.
+- Transfer records between browsers manually.
+
+---
+
+## 🛠️ Technology Stack
+
+| Category | Technology |
+|---|---|
+| Structure | HTML5 |
+| Styling | CSS3 |
+| Programming | Vanilla JavaScript |
+| Data Storage | Browser LocalStorage |
+| Backup Format | JSON |
+| Export Format | CSV |
+| Development Editor | Visual Studio Code |
+| Local Development | Live Server |
+| Hosting | GitHub Pages (supported) |
+
+---
+
+## 📂 Project Structure
+
+```text
+Llibrary-Management-System/
 │
 ├── index.html       # Main application interface
-├── style.css        # Styling, layout and responsive design
-├── app.js           # Core application functionality
-├── advanced.js      # Additional management features
+│
+├── style.css        # Application styling and responsive design
+│
+├── app.js           # Core application logic and management
+│
+├── advanced.js      # Advanced features and additional functionality
+│
 └── README.md        # Project documentation
-🚀 Getting Started
-Requirements
-- A modern web browser such as Chrome, Edge, Firefox or Safari.
-- No PHP or MySQL installation required.
-- No Node.js, package manager or backend server required.
-1. Clone the Repository
-Replace the placeholders with your GitHub username and repository name.
-git clone https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPOSITORY-NAME.git
-2. Open the Project Folder
-cd YOUR-REPOSITORY-NAME
-3. Run the Application
-Open index.html in your preferred web browser.
+```
 
-You can also download the repository as a ZIP file, extract it and double-click index.html.
+---
 
-That's it! The application is ready to use.
-🌐 GitHub Pages Deployment
-Publish your LibraryOS website online for free with GitHub Pages.
-1. Create a new repository on GitHub.
-2. Upload these files to the repository's root directory:
-   - index.html
-   - style.css
-   - app.js
-   - advanced.js
-   - README.md
-3. Open your repository and go to Settings.
-4. Select Pages from the left sidebar.
-5. Under Build and deployment, choose Deploy from a branch.
-6. Select the main branch and / (root) folder.
-7. Click Save.
-8. Wait for GitHub Pages to publish your site.
+## 🚀 Installation & Setup
+
+### Requirements
+
+- A modern web browser.
+- Visual Studio Code (recommended).
+- Live Server extension for VS Code.
+- Git (optional).
+
+**No PHP, MySQL, XAMPP, Node.js or database configuration is required.**
+
+### 1. Clone the Repository
+
+Open your terminal and run:
+
+```bash
+git clone https://github.com/kawsarmoral/Llibrary-Management-System.git
+```
+
+### 2. Open the Project Folder
+
+```bash
+cd Llibrary-Management-System
+```
+
+Open the folder in Visual Studio Code.
+
+### 3. Install Live Server
+
+1. Open Visual Studio Code.
+2. Go to Extensions.
+3. Search for `Live Server`.
+4. Install the extension by Ritwick Dey.
+
+### 4. Run the Application
+
+1. Open `index.html`.
+2. Right-click inside the editor.
+3. Select **Open with Live Server**.
+
+Alternatively, click the **Go Live** button in the VS Code status bar.
+
+The application will open in your default browser.
+
+Example local address:
+
+```text
+http://127.0.0.1:5500/
+```
+
+The port may vary depending on your Live Server configuration.
+
+---
+
+## 🌍 GitHub Pages Deployment
+
+LibraryOS supports static hosting through GitHub Pages.
+
+Follow these steps:
+
+1. Open your GitHub repository.
+2. Navigate to **Settings**.
+3. Select **Pages**.
+4. Under Build and deployment, select **Deploy from a branch**.
+5. Choose the `main` branch.
+6. Select the `/ (root)` folder.
+7. Click **Save**.
+8. Wait for GitHub Pages to publish your website.
+
 Your website URL will follow this format:
-https://YOUR-GITHUB-USERNAME.github.io/YOUR-REPOSITORY-NAME/
-💾 Data Storage & Important Notes
-LibraryOS stores its records using the browser's LocalStorage.
-- Data is saved in the browser and device where the application is used.
-- No external database or backend is connected.
-- Data does not automatically synchronize between different devices or browsers.
-- Use JSON Backup/Restore to transfer your data manually.
-- Clearing browser data can remove saved records. Keep regular backups.
-Important: GitHub Pages only hosts static website files. It does not provide a shared database or server-side storage. This version is intended for browser-based use, learning and demonstration; it does not provide multi-user live synchronization.
 
-🔐 Login & Demo Credentials
-This version does not currently include a login or authentication system. Open the website directly—no username or password is required.
-🎯 Project Objectives
-- Make common library tasks easier to manage.
-- Demonstrate frontend development using HTML, CSS and JavaScript.
-- Practice CRUD operations and browser-based data persistence.
-- Provide a responsive interface for desktop, tablet and mobile screens.
-- Demonstrate reporting, data export and backup/restore workflows.
-🧭 Future Improvements
+```text
+https://kawsarmoral.github.io/Llibrary-Management-System/
+```
+
+Note: This is the expected GitHub Pages URL format, not confirmation that the website has already been published.
+
+---
+
+## 🔐 Login & Admin Access
+
+LibraryOS currently opens directly into its management dashboard.
+
+| Information | Details |
+|---|---|
+| Application Access | Direct browser access |
+| Admin Dashboard | Main application dashboard |
+| Admin Username | Not required |
+| Admin Password | Not required |
+| Authentication | Not implemented |
+
+**Important:** This version does not currently include an authentication system. The administrator dashboard is an application interface, not a password-protected admin panel.
+
+Do not use this version to store confidential library information or provide unrestricted access to sensitive records.
+
+---
+
+## 💾 Data Storage & Important Notes
+
+LibraryOS uses the browser's LocalStorage to save application records.
+
+- Data remains in the browser where it was created.
+- No centralized database is connected.
+- Data does not automatically synchronize between different devices.
+- Different browsers maintain separate storage.
+- Clearing browser data may permanently remove saved records.
+- Use the JSON Backup & Restore feature regularly.
+
+**Important:** GitHub Pages and Live Server only serve the static application files. They do not provide a shared backend or centralized database.
+
+---
+
+## 🎯 Project Objectives
+
+- Simplify everyday library management.
+- Provide an easy-to-use administrative dashboard.
+- Organize book and member information.
+- Improve borrowing and return tracking.
+- Demonstrate modern frontend development.
+- Practice JavaScript CRUD operations.
+- Implement browser-based data persistence.
+- Provide backup, restore and reporting functionality.
+
+---
+
+## 🔮 Future Improvements
+
 Possible future enhancements include:
-- Secure Admin and Member login.
-- Backend and centralized database integration.
-- Multi-user access with role-based permissions.
-- Cloud-based data synchronization.
-- Email notifications and online communication.
-👨‍💻 Developer
-Developer: [Your Name]
-- GitHub: https://github.com/YOUR-GITHUB-USERNAME
-- Email: [Your Email Address]
-📄 License
-This project is currently shared for educational and learning purposes. No specific open-source license has been assigned. Please contact the developer before redistributing or using it commercially.
-<div align="center">⭐ Thank you for checking out LibraryOS!
-Built with ❤️ using HTML, CSS and JavaScript.
 
-Making library management simple, smart and organized.
-</div>
+- Secure Admin and Member authentication.
+- PHP and MySQL backend integration.
+- Centralized database management.
+- Multi-user access and role-based permissions.
+- Cloud-based data synchronization.
+- Advanced reporting and analytics.
+- Email and notification integration.
+
+---
+
+## 👨‍💻 Developer
+
+**Developer:** Kawsar Moral
+
+**GitHub:**  
+https://github.com/kawsarmoral
+
+**Project Repository:**  
+https://github.com/kawsarmoral/Llibrary-Management-System
+
+**Email:** [ kawsherahammad55@gmail.com ]
+
+---
+
+## 📄 License
+
+This project is currently intended for educational and learning purposes.
+
+No specific open-source license has been assigned. Please contact the developer before redistributing or using the project commercially.
+
+---
+
+## ⭐ Support
+
+If you find LibraryOS useful:
+
+- Give this repository a ⭐ Star.
+- Share it with other developers.
+- Fork the repository.
+- Contribute improvements.
+
+---
+
+<p align="center">
+  <strong>LibraryOS — Making Library Management Simple, Smart & Organized.</strong>
+  <br><br>
+  Built with ❤️ using HTML, CSS & JavaScript.
+</p>
