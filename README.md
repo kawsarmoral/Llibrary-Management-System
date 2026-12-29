@@ -9,8 +9,7 @@ LibraryOS helps manage books, members, book issuing and returning, reservations,
 **Live Application:**  
 https://kawsarmoral.github.io/Llibrary-Management-System/
 
-**Admin Login:**  
-https://kawsarmoral.github.io/Llibrary-Management-System/login.html
+
 
 ## 🔐 Demo Admin Access
 
